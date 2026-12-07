@@ -47,6 +47,7 @@ All results are on **public, open datasets**. We have collected no human data.
 | Posture context (accelerometer) | **made it worse** (−0.016); DB6's seated protocol barely moves the arm |
 | Raspberry Pi 4, measured | **13.8 µs** per decision; 12× faster than our int8 CNN on the same Pi |
 | Live 1 kHz stream on the Pi (band emulated) | p95 latency 2.6 ms; 0 of 120k frames lost |
+| **Our bench prototype, live** (1 EMG channel, one user, rest vs fist) | after 3 re-wears: frozen decoder **45–87%** (chance 50%) → MyoShift **92–95%** after 30 s of unlabelled use |
 
 ![DB6 results](images/results-db6.png)
 ![GRABMyo results and electrode count](images/results-grabmyo.png)
@@ -57,10 +58,14 @@ More detail: **[docs/RESULTS.md](docs/RESULTS.md)**.
 
 ## Hardware status
 
-- **Measured:** the decoder runs on a real Raspberry Pi 4. It decodes a live 1 kHz stream of *real recorded* EMG,
-  sent by a PC that emulates the band.
-- **Being built:** a 2-channel bench prototype (EMG sensors → ESP32-S3 → Raspberry Pi 4 → vibration motors).
-  The parts are in hand and the microcontroller bring-up is in progress.
+- **Working (7 Dec 2026):** a 1-channel bench prototype. An EMG sensor on the forearm → ESP32-S3 (1 kHz, USB) →
+  Raspberry Pi 4 (decodes live) → two vibration motors, one following MyoShift and one following a frozen decoder.
+  We moved the electrodes ~2 cm three times without retraining: the frozen decoder fell to 45–87% (chance 50%),
+  MyoShift recovered to 92–95% after 30 s of ordinary use. One user (a team member), rest vs fist: a demo, not a study.
+- **Measured:** the decoder runs on a real Raspberry Pi 4; on a live 1 kHz stream of *real recorded* EMG (band
+  emulated by a PC) the 95th-percentile latency is 2.6 ms.
+- **Next:** the designed 4-channel band (₹4,853), and moving the decoder from the Pi onto the band's microcontroller.
+- **At the booth:** we re-wear the electrodes live and you can watch it re-learn.
 
 ![Hardware path and bench build status](images/hardware.png)
 
@@ -68,7 +73,8 @@ More detail: **[docs/HARDWARE.md](docs/HARDWARE.md)**.
 
 ## What we do not claim
 
-- The band has **not** been tested on people yet. Results come from open datasets and bench measurements.
+- The bench prototype has been tried by **one team member only** (n = 1, rest vs fist). It has **not** been tested
+  on patients or volunteers. The main results come from open datasets.
 - Any recording from volunteers will go through ethics review first (ICMR National Ethical Guidelines, 2017).
 - *Phase 2*, vibration cues timed to the user's muscle intent, is an **untested idea**.
 - SarcoSense is a research prototype, not a medical device.
